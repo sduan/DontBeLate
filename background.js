@@ -37,7 +37,42 @@ async function checkMeetings() {
   }
 }
 
-// ... existing getAuthToken and fetchUpcomingEvents (unchanged) ...
+function getAuthToken() {
+  return new Promise((resolve) => {
+    chrome.identity.getAuthToken({ interactive: false }, (token) => {
+      if (chrome.runtime.lastError) {
+        // Silent failure is okay here, user might need to login via popup first
+        resolve(null);
+      } else {
+        resolve(token);
+      }
+    });
+  });
+}
+
+async function fetchUpcomingEvents(token) {
+  const now = new Date();
+  const timeMin = now.toISOString();
+  // Look ahead 15 minutes
+  const timeMax = new Date(now.getTime() + 15 * 60000).toISOString();
+
+  const url = `https://www.googleapis.com/calendar/v3/calendars/primary/events?timeMin=${timeMin}&timeMax=${timeMax}&singleEvents=true&orderBy=startTime`;
+
+  const response = await fetch(url, {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  });
+
+  if (response.status === 401) {
+    // Token might be invalid, remove it
+    chrome.identity.removeCachedAuthToken({ token });
+    return null;
+  }
+
+  const data = await response.json();
+  return data.items;
+}
 
 // Helper to actually open the tab
 async function openEventTab(eventId) {

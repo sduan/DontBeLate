@@ -3,81 +3,170 @@
 
 <head>
   <style>
+    :root {
+      --primary-color: #4285f4;
+      --primary-hover: #3367d6;
+      --bg-color: #ffffff;
+      --text-color: #202124;
+      --text-secondary: #5f6368;
+      --border-color: #dadce0;
+      --success-color: #34a853;
+      --error-color: #ea4335;
+    }
+
     body {
-      width: 300px;
-      padding: 15px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      width: 320px;
+      padding: 0;
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+    }
+
+    header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header img {
+      width: 24px;
+      height: 24px;
     }
 
     h1 {
-      font-size: 18px;
-      margin-top: 0;
+      font-size: 16px;
+      margin: 0;
+      font-weight: 500;
+      color: var(--text-color);
     }
 
-    .status {
-      margin: 15px 0;
-      padding: 10px;
-      background: #f1f3f4;
+    main {
+      padding: 20px;
+    }
+
+    .card {
+      background: #f8f9fa;
       border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-color);
     }
 
-    button {
-      background: #1a73e8;
-      color: white;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 4px;
-      cursor: pointer;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
+      padding: 10px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      border: none;
+      outline: none;
+      box-sizing: border-box;
     }
 
-    button:hover {
-      background: #1557b0;
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
     }
 
-    .settings {
-      margin-top: 20px;
-      border-top: 1px solid #eee;
-      padding-top: 15px;
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: white;
+      color: var(--primary-color);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: #f1f3f4;
     }
 
     label {
       display: block;
-      margin-bottom: 5px;
-      font-size: 12px;
-      color: #555;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     input[type="number"] {
-      width: 50px;
-      padding: 5px;
+      padding: 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      width: 80px;
+      font-size: 14px;
+    }
+
+    .status-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
     .hidden {
-      display: none;
+      display: none !important;
+    }
+
+    .auth-container {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .auth-text {
+      margin-bottom: 20px;
+      color: var(--text-secondary);
     }
   </style>
 </head>
 
 <body>
-  <h1>DontBeLate</h1>
+  <header>
+    <img src="images/logo48.png" alt="Logo">
+    <h1>DontBeLate</h1>
+  </header>
 
-  <div id="auth-section">
-    <p>Connect to Google Calendar to start.</p>
-    <button id="connect-btn">Connect Calendar</button>
-  </div>
-
-  <div id="main-section" class="hidden">
-    <div class="status" id="status-text">
-      Checking upcoming meetings...
+  <main>
+    <!-- Auth Section -->
+    <div id="auth-section" class="auth-container">
+      <p class="auth-text">Connect your Google Calendar to automatically open meeting links.</p>
+      <button id="connect-btn" class="btn btn-primary">
+        Connect Google Calendar
+      </button>
     </div>
 
-    <div class="settings">
-      <label for="offsetSeconds">Open meeting (seconds before start):</label>
-      <input type="number" id="offsetSeconds" value="120" min="10" max="3600">
-      <button id="save-btn" style="margin-top: 10px; background: #eee; color: #333;">Save Settings</button>
+    <!-- Main Section -->
+    <div id="main-section" class="hidden">
+      <div class="card">
+        <div id="status-text" class="status-text">
+          ● Monitoring your calendar
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <label for="offsetSeconds">Open meetings before start:</label>
+        <div class="input-group">
+          <input type="number" id="offsetSeconds" value="120" min="10" max="3600">
+          <span style="font-size: 13px; color: var(--text-secondary);">seconds</span>
+        </div>
+        <button id="save-btn" class="btn btn-secondary">Save Settings</button>
+      </div>
     </div>
-  </div>
+  </main>
 
   <script src="popup.js"></script>
 </body>
